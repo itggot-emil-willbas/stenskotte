@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stenskotte – körkortsteori med skotskt mod</title>
+  <meta name="description" content="Plugga körkortsteori för svenska B-körkortet med humor, höglandsmod och en liten skotte i kilt.">
+  <meta name="theme-color" content="#1b2a4a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stenskotte">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ================= HEM ================= -->
+    <section id="home" class="screen active">
+      <header class="hero">
+        <div class="hero-scene" id="heroScene"></div>
+        <div class="hero-text">
+          <h1>Stenskotte</h1>
+          <p class="tagline">Körkortsteori med höglandsmod</p>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="angus-row">
+          <div class="angus" id="homeAngus"></div>
+          <div class="bubble" id="homeBubble"></div>
+        </div>
+
+        <div class="chips">
+          <div class="chip"><span class="chip-big" id="chipStreak">0</span><span>dagar i rad 🔥</span></div>
+          <div class="chip"><span class="chip-big" id="chipReady">0%</span><span>provberedskap</span></div>
+          <div class="chip"><span class="chip-big" id="chipCorrect">0</span><span>rätt totalt</span></div>
+        </div>
+
+        <div class="rank-card" id="rankCard"></div>
+
+        <div class="menu">
+          <button class="btn btn-primary btn-big" data-start="practice">
+            <span class="btn-ico">⚔️</span>
+            <span><strong>Dagens runda</strong><small>10 frågor + skotsk bonus</small></span>
+          </button>
+          <button class="btn btn-heather" data-start="weak" id="weakBtn">
+            <span class="btn-ico">🪨</span>
+            <span><strong>Mina kluriga frågor</strong><small id="weakCount">De du missat förut</small></span>
+          </button>
+          <button class="btn btn-ghost" data-start="mini">
+            <span class="btn-ico">🏰</span>
+            <span><strong>Miniprov</strong><small>20 frågor · 15 min · 16 rätt för godkänt</small></span>
+          </button>
+          <button class="btn btn-ghost" data-start="exam">
+            <span class="btn-ico">👑</span>
+            <span><strong>Provsimulering</strong><small>65 frågor · 50 min · 52 rätt för godkänt</small></span>
+          </button>
+        </div>
+
+        <h2 class="section-title">Öva på ett område</h2>
+        <div class="cat-grid" id="catGrid"></div>
+
+        <button class="btn btn-link" id="toProgress">📜 Mina framsteg &amp; märken</button>
+        <p class="footnote">Frågorna bygger på svenska trafikregler 2026. I Sverige kör vi till <strong>höger</strong> – Skottlandsfrågorna är bara för skojs skull och räknas inte.</p>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section id="quiz" class="screen">
+      <div class="quiz-top">
+        <button class="icon-btn" id="quitBtn" aria-label="Avsluta">✕</button>
+        <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="quiz-meta" id="quizMeta">1/10</div>
+      </div>
+      <div class="timer" id="timer" hidden></div>
+      <div class="quiz-scene" id="quizScene"></div>
+
+      <div class="content quiz-content">
+        <div class="asker" id="asker"></div>
+        <div class="qcard" id="qcard">
+          <div class="qcat" id="qcat"></div>
+          <div class="sign" id="qsign"></div>
+          <h2 class="qtext" id="qtext"></h2>
+          <div class="answers" id="answers"></div>
+        </div>
+
+        <div class="feedback" id="feedback" hidden>
+          <div class="fb-head">
+            <div class="angus small" id="fbAngus"></div>
+            <div>
+              <div class="fb-title" id="fbTitle"></div>
+              <div class="fb-msg" id="fbMsg"></div>
+            </div>
+          </div>
+          <div class="fb-explain" id="fbExplain"></div>
+          <button class="btn btn-primary" id="nextBtn">Nästa fråga →</button>
+        </div>
+      </div>
+      <div class="streak-pop" id="streakPop" hidden></div>
+    </section>
+
+    <!-- ================= RESULTAT ================= -->
+    <section id="result" class="screen">
+      <div class="content">
+        <div class="result-hero">
+          <div class="lachlan-big" id="resLachlan"></div>
+          <div class="bubble bubble-left" id="resBubble"></div>
+        </div>
+        <div class="score-ring" id="scoreRing"></div>
+        <div class="res-stats" id="resStats"></div>
+        <div class="res-badges" id="resBadges"></div>
+        <div class="review" id="review"></div>
+        <div class="menu">
+          <button class="btn btn-primary" id="againBtn">Kör en till runda!</button>
+          <button class="btn btn-ghost" id="homeBtn">Tillbaka till stenkretsen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FRAMSTEG ================= -->
+    <section id="progressScreen" class="screen">
+      <div class="quiz-top">
+        <button class="icon-btn" data-home aria-label="Tillbaka">←</button>
+        <h2 class="top-title">Mina framsteg</h2>
+        <span></span>
+      </div>
+      <div class="content">
+        <div class="rank-card" id="rankCard2"></div>
+        <h2 class="section-title">Provberedskap per område</h2>
+        <div id="catBars"></div>
+        <h2 class="section-title">Märken</h2>
+        <div class="badge-grid" id="badgeGrid"></div>
+        <h2 class="section-title">Provhistorik</h2>
+        <div id="examHistory"></div>
+        <h2 class="section-title">Inställningar</h2>
+        <div class="settings">
+          <label>Vad ska Angus kalla dig?
+            <input id="nameInput" maxlength="24" placeholder="Sassenach">
+          </label>
+          <button class="btn btn-ghost" id="saveName">Spara namn</button>
+          <button class="btn btn-danger" id="resetBtn">Nollställ alla framsteg</button>
+        </div>
+        <p class="footnote">Allt sparas bara i den här webbläsaren (localStorage). Byter du telefon eller rensar webbläsaren börjar du om.</p>
+      </div>
+    </section>
+
+    <!-- ================= Lachlan dyker upp ================= -->
+    <div class="lachlan-cameo" id="cameo" hidden>
+      <div class="cameo-bubble" id="cameoBubble"></div>
+      <div class="cameo-figure" id="cameoFigure"></div>
+    </div>
+
+    <!-- ================= Välkomst ================= -->
+    <div class="modal" id="welcome" hidden>
+      <div class="modal-card">
+        <div class="angus" id="welcomeAngus"></div>
+        <h2>Fàilte! Välkommen!</h2>
+        <p>Jag är <strong>Angus</strong>, din lilla höglandsguide. Vi ska plugga körkortsteori tillsammans – en fråga i taget, med mod, humor och lite tartan.</p>
+        <p>Och ibland dyker självaste <strong>Laird Lachlan, Kung av Körbanan</strong> upp för att heja på dig.</p>
+        <label>Vad ska jag kalla dig?
+          <input id="welcomeName" maxlength="24" placeholder="Sassenach">
+        </label>
+        <button class="btn btn-primary" id="welcomeGo">Nu kör vi! 🏴󠁧󠁢󠁳󠁣󠁴󠁿</button>
+      </div>
+    </div>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

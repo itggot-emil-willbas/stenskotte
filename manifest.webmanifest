@@ -1,0 +1,11 @@
+{
+  "name": "Stenskotte – körkortsteori",
+  "short_name": "Stenskotte",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b2a4a",
+  "theme_color": "#1b2a4a",
+  "lang": "sv",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
