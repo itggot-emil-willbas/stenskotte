@@ -193,3 +193,59 @@ ART.signs = {
   mandatoryRight: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Vägmärke"><circle cx="60" cy="60" r="56" fill="#fff"/><circle cx="60" cy="60" r="52" fill="#0b5aa6"/><path d="M28 54 h40 v-16 l26 22 l-26 22 v-16 h-40z" fill="#fff"/></svg>`,
   danger: `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-label="Vägmärke"><polygon points="60,4 116,104 4,104" fill="#c8102e" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polygon points="60,28 96,92 24,92" fill="#fdd200"/><rect x="56" y="48" width="8" height="26" rx="3" fill="#111"/><circle cx="60" cy="83" r="4.5" fill="#111"/></svg>`
 };
+
+/* ---------- Fler svenska vägmärken ---------- */
+(() => {
+  const K = "#111", Y = "#fdd200", R = "#c8102e", B = "#0b5aa6", G = "#00704a", W = "#fff";
+  const warn = (inner) => `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-label="Vägmärke"><polygon points="60,4 116,104 4,104" fill="${R}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polygon points="60,26 97,93 23,93" fill="${Y}"/>${inner}</svg>`;
+  const prohib = (inner, fill = Y) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Vägmärke"><circle cx="60" cy="60" r="57" fill="#fff"/><circle cx="60" cy="60" r="54" fill="${R}"/><circle cx="60" cy="60" r="42" fill="${fill}"/>${inner}</svg>`;
+  const mand = (inner) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Vägmärke"><circle cx="60" cy="60" r="56" fill="#fff"/><circle cx="60" cy="60" r="52" fill="${B}"/>${inner}</svg>`;
+  const info = (inner, bg = B) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Vägmärke"><rect x="4" y="4" width="112" height="112" rx="12" fill="#fff"/><rect x="9" y="9" width="102" height="102" rx="9" fill="${bg}"/>${inner}</svg>`;
+  const walker = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="2" cy="-25" r="5.5"/><path d="M-3 -18 h8 l5 13 l-3 2 l-4 -7 l-1 9 l7 21 h-6 l-5 -15 l-6 15 h-6 l8 -21 l0 -10 l-4 7 l-3 -2z"/></g>`;
+  const bike = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="${c}" fill="none" stroke-width="3.5" stroke-linejoin="round"><circle cx="-16" cy="8" r="10"/><circle cx="16" cy="8" r="10"/><path d="M-16 8 L-5 -8 L11 -8 L16 8 M-5 -8 L1 8 L11 -8 M-9 -13 h8 M11 -8 L9 -15 h6"/></g>`;
+  const carSide = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-24 5 v-9 l9 -2 l7 -9 h17 l9 9 l8 2 v9z"/><circle cx="-13" cy="6" r="5.5"/><circle cx="13" cy="6" r="5.5"/></g>`;
+  const carRear = (x, y, c) => `<g transform="translate(${x} ${y})" fill="${c}"><rect x="-11" y="-17" width="22" height="11" rx="4"/><rect x="-14" y="-8" width="28" height="15" rx="4"/><rect x="-13" y="6" width="7" height="7" rx="2"/><rect x="6" y="6" width="7" height="7" rx="2"/></g>`;
+  const ccwArrows = (c, r = 22, cx = 60, cy = 60) => [0, 120, 240].map((a) =>
+    `<g transform="rotate(${a} ${cx} ${cy})"><path d="M${cx + r * Math.cos(-0.2)} ${cy + r * Math.sin(-0.2)} A${r} ${r} 0 0 0 ${cx + r * Math.cos(-1.75)} ${cy + r * Math.sin(-1.75)}" stroke="${c}" stroke-width="7" fill="none"/><polygon points="${cx + r * Math.cos(-1.75) - 9},${cy + r * Math.sin(-1.75) - 3} ${cx + r * Math.cos(-1.75) + 4},${cy + r * Math.sin(-1.75) - 11} ${cx + r * Math.cos(-1.75) + 4},${cy + r * Math.sin(-1.75) + 7}" fill="${c}"/></g>`).join("");
+  const slash = `<path d="M30 30 L90 90" stroke="${R}" stroke-width="9"/>`;
+
+  Object.assign(ART.signs, {
+    curveRight: warn(`<path d="M50 90 V66 Q50 50 66 46 V38 L82 52 L66 66 V58 Q60 60 60 68 V90Z" fill="${K}"/>`),
+    narrowRoad: warn(`<path d="M44 90 L52 64 V44 M76 90 L68 64 V44" stroke="${K}" stroke-width="6" fill="none"/>`),
+    unevenRoad: warn(`<path d="M28 84 H44 Q50 84 52 76 Q55 66 60 66 Q65 66 68 76 Q70 84 76 84 H92" stroke="${K}" stroke-width="6" fill="none"/>`),
+    slippery: warn(`${carSide(60, 62, 0.85, K)}<path d="M40 84 q6 -6 12 0 t12 0 M58 88 q6 -6 12 0 t12 0" stroke="${K}" stroke-width="3" fill="none"/>`),
+    pedCrossingWarn: warn(`<path d="M34 88 h52" stroke="${K}" stroke-width="2"/>${[0, 1, 2, 3, 4].map((i) => `<rect x="${36 + i * 10}" y="81" width="6" height="7" fill="${K}"/>`).join("")}${walker(60, 72, 0.72, K)}`),
+    children: warn(`${walker(52, 74, 0.8, K)}${walker(70, 80, 0.58, K)}`),
+    cyclists: warn(bike(60, 72, 0.9, K)),
+    moose: warn(`<g fill="${K}"><ellipse cx="56" cy="70" rx="17" ry="8"/><rect x="42" y="72" width="3.5" height="16"/><rect x="48" y="73" width="3.5" height="15"/><rect x="62" y="73" width="3.5" height="15"/><rect x="68" y="72" width="3.5" height="16"/><path d="M69 66 L76 56 L84 58 L86 64 L80 64 L74 72z"/><path d="M76 56 l-4 -10 l3 0 l3 6 l2 -7 l3 1 l-2 9 l5 -5 l2 2 z"/></g>`),
+    roadworks: warn(`<g fill="${K}"><circle cx="56" cy="52" r="5"/><path d="M52 58 h8 l6 14 l-3 2 l-4 -6 v8 l6 14 h-5 l-5 -11 l-5 11 h-5 l6 -15 v-8 l-5 5 l-2 -3z"/><path d="M66 72 L82 88" stroke="${K}" stroke-width="3"/><path d="M78 90 q6 -8 14 0z"/></g>`),
+    trafficLights: warn(`<rect x="51" y="44" width="18" height="46" rx="4" fill="${K}"/><circle cx="60" cy="53" r="5" fill="${R}"/><circle cx="60" cy="67" r="5" fill="#f2b300"/><circle cx="60" cy="81" r="5" fill="#1f9d55"/>`),
+    roundaboutWarn: warn(`<g transform="translate(0 6) scale(.62) translate(36 52)">${ccwArrows(K, 24)}</g>`),
+    twoWay: warn(`<path d="M50 46 V82 M43 74 L50 86 L57 74" stroke="${K}" stroke-width="5" fill="none"/><path d="M70 88 V52 M63 60 L70 48 L77 60" stroke="${K}" stroke-width="5" fill="none"/>`),
+    railGate: warn(`<g fill="${K}"><rect x="38" y="66" width="44" height="6"/><rect x="38" y="78" width="44" height="6"/><rect x="42" y="60" width="5" height="30"/><rect x="73" y="60" width="5" height="30"/></g>`),
+    steepDown: warn(`<path d="M34 60 L86 88 H34z" fill="${K}"/><text x="58" y="56" font-family="Arial" font-weight="700" font-size="15" fill="${K}">10%</text>`),
+
+    noVehicles: prohib(""),
+    noOvertaking: prohib(`${carRear(46, 62, R)}${carRear(74, 62, K)}`),
+    noLeftTurn: prohib(`<path d="M68 88 V60 Q68 48 56 48 H46 V38 L30 54 L46 70 V60 H56 V88Z" fill="${K}"/>${slash}`),
+    noUturn: prohib(`<path d="M74 88 V54 Q74 38 60 38 Q46 38 46 54 V66 H36 L50 84 L64 66 H54 V54 Q54 46 60 46 Q66 46 66 54 V88Z" fill="${K}"/>${slash}`),
+    speed50: prohib(`<text x="60" y="76" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="46" fill="#111">50</text>`),
+    speed70: prohib(`<text x="60" y="76" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="46" fill="#111">70</text>`),
+    noParking: prohib(`<path d="M30 30 L90 90" stroke="${R}" stroke-width="10"/>`, B),
+    noStopping: prohib(`<path d="M30 30 L90 90 M90 30 L30 90" stroke="${R}" stroke-width="10"/>`, B),
+
+    keepRight: mand(`<path d="M38 36 L70 68 L74 56 L82 82 L56 74 L68 70 L36 38z" fill="${W}"/>`),
+    roundaboutMand: mand(ccwArrows(W, 24)),
+    cycleway: mand(bike(60, 60, 1.25, W)),
+    footway: mand(walker(60, 66, 1.1, W)),
+    straightOnly: mand(`<path d="M52 92 V52 H40 L60 28 L80 52 H68 V92z" fill="${W}"/>`),
+
+    motorway: info(`<path d="M18 50 H102 V58 H18z M28 58 V64 M92 58 V64" fill="${W}" stroke="${W}" stroke-width="3"/><path d="M40 100 L56 62 H64 L80 100z" fill="${W}"/><path d="M60 68 V96" stroke="${G}" stroke-width="3" stroke-dasharray="6 5"/>`, G),
+    expressway: info(carSide(60, 64, 1.5, W), G),
+    oneWay: info(`<path d="M52 98 V50 H38 L60 22 L82 50 H68 V98z" fill="${W}"/>`),
+    deadEnd: info(`<rect x="52" y="44" width="16" height="58" fill="${W}"/><rect x="30" y="24" width="60" height="18" fill="${R}"/>`),
+    pedCrossingInfo: info(`<polygon points="60,18 104,100 16,100" fill="${W}"/>${[0, 1, 2, 3].map((i) => `<rect x="${38 + i * 12}" y="88" width="7" height="8" fill="${K}"/>`).join("")}${walker(60, 76, 0.85, K)}`),
+    meetingPlace: info(`<text x="60" y="88" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="${W}">M</text>`),
+    pedestrianStreet: info(`${walker(48, 66, 1, W)}${walker(74, 74, 0.7, W)}<rect x="20" y="92" width="80" height="4" fill="${W}"/>`)
+  });
+})();

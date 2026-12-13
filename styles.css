@@ -246,3 +246,34 @@ input { font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px;
 @media (min-width: 521px) {
   #app { border-left: 3px solid var(--gold); border-right: 3px solid var(--gold); }
 }
+
+/* ---------- Skotska foton – gemensamt filter så de hänger ihop ---------- */
+.photo { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+.photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: sepia(.28) saturate(.78) contrast(1.06) brightness(.86) hue-rotate(-8deg);
+}
+.photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(27,42,74,.25) 0%, rgba(27,42,74,0) 40%, rgba(15,22,40,.75) 100%),
+    linear-gradient(135deg, rgba(139,90,140,.28), rgba(212,162,76,.18));
+  mix-blend-mode: normal;
+}
+.photo-cap { position: absolute; right: 8px; bottom: 6px; z-index: 1; font-size: 10.5px; font-weight: 700; color: rgba(255,247,224,.85); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.hero { height: 240px; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,22,40,.45), transparent 45%); pointer-events: none; }
+.hero .photo-cap { bottom: 70px; }
+.quiz-scene { height: 110px; }
+.qphoto { position: relative; height: 120px; margin: -16px -16px 12px; border-radius: 15px 15px 0 0; overflow: hidden; }
+.qphoto[hidden] { display: none; }
+.res-photo { position: relative; height: 170px; border-bottom: 4px solid var(--gold); }
+.res-content { margin-top: -120px; position: relative; }
+.res-content .bubble-left { margin-bottom: 100px; }
+.modal-photo { position: absolute; inset: 0; }
+.modal-photo .photo::after { background: rgba(10,14,28,.6); }
+.modal-card { position: relative; }
+.credits { display: flex; flex-direction: column; gap: 8px; }
+.credit { display: flex; gap: 10px; align-items: center; font-size: 12.5px; line-height: 1.35; background: rgba(255,255,255,.06); border-radius: 12px; padding: 6px; }
+.credit img { width: 64px; height: 44px; object-fit: cover; border-radius: 8px; filter: sepia(.28) saturate(.78) brightness(.9); }
+.credit a { color: var(--gold-2); }

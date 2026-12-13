@@ -1,6 +1,6 @@
 // Enkel offline-cache så att appen funkar på bussen/tåget utan nät.
-const CACHE = "stenskotte-v1";
-const FILES = ["./", "index.html", "styles.css", "app.js", "art.js", "questions.js", "icon.svg", "manifest.webmanifest"];
+const CACHE = "stenskotte-v2";
+const FILES = ["./", "index.html", "styles.css", "app.js", "art.js", "questions.js", "questions-extra.js", "photos.js", "icon.svg", "manifest.webmanifest"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));

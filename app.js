@@ -18,6 +18,9 @@
   const todayStr = (d = new Date()) => d.toISOString().slice(0, 10);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  const photoHTML = (p, caption = true) => p ? `<div class="photo"><img src="${p.src}" alt="${esc(p.place)}" loading="lazy">${caption ? `<span class="photo-cap">📷 ${esc(p.place)}</span>` : ""}</div>` : "";
+  const dailyPhoto = (offset = 0) => PHOTOS[(Math.floor(Date.now() / 864e5) + offset) % PHOTOS.length];
+
   const SWEDISH = QUESTIONS.filter((q) => q.cat !== "skottland");
   const SCOTS = QUESTIONS.filter((q) => q.cat === "skottland");
 
@@ -191,7 +194,7 @@
   }
 
   function renderHome() {
-    $("heroScene").innerHTML = ART.scene(new Date().getHours() >= 20 || new Date().getHours() < 6 ? 2 : new Date().getHours() < 11 ? 1 : 0);
+    $("heroScene").innerHTML = photoHTML(dailyPhoto());
     $("homeAngus").innerHTML = ART.angus();
     const dayIdx = Math.floor(Date.now() / 864e5);
     let greet = T.greet[dayIdx % T.greet.length];
@@ -253,7 +256,7 @@
       endAt: m.minutes ? Date.now() + m.minutes * 60e3 : null
     };
 
-    $("quizScene").innerHTML = ART.scene(Math.floor(Math.random() * 3), "xMidYMax");
+    $("quizScene").innerHTML = photoHTML(pick(PHOTOS), false);
     $("timer").hidden = !Q.endAt;
     clearInterval(timerId);
     if (Q.endAt) { tick(); timerId = setInterval(tick, 1000); }
@@ -284,11 +287,15 @@
     const c = CATEGORIES[q.cat];
     $("qcard").classList.toggle("scots", isScots);
     $("qcat").innerHTML = `${c.icon} ${c.name}`;
+    $("qphoto").hidden = !isScots;
+    $("qphoto").innerHTML = isScots ? photoHTML(pick(PHOTOS)) : "";
     $("qsign").innerHTML = q.sign ? ART.signs[q.sign] : "";
     $("qsign").hidden = !q.sign;
     $("qtext").textContent = q.q;
 
-    const order = shuffle(q.a.map((text, i) => ({ text, ok: i === 0 })));
+    const opts = q.a.slice();
+    if (Q.m.feedback && q.fun) opts[3] = q.fun; // skämtalternativ bara i träningslägen
+    const order = shuffle(opts.map((text, i) => ({ text, ok: i === 0 })));
     $("answers").innerHTML = order.map((o, i) =>
       `<button class="answer" data-ok="${o.ok ? 1 : 0}"><span class="letter">${"ABCD"[i]}</span><span>${esc(o.text)}</span></button>`
     ).join("");
@@ -402,6 +409,7 @@
     else if (pct >= 60) msg = `${pct}% rätt – du är på god väg! Varje runda gör stenkretsen starkare.`;
     else msg = `${pct}% den här gången. Vet du vad? Att du övar är det modigaste som finns. Vi tar de kluriga igen så sitter de snart.`;
 
+    $("resPhoto").innerHTML = photoHTML(pick(PHOTOS), false);
     $("resLachlan").innerHTML = ART.lachlan();
     $("resBubble").innerHTML = msg;
 
@@ -474,6 +482,7 @@
     $("examHistory").innerHTML = S.exams.length
       ? S.exams.map((e) => `<div class="exam-row ${e.passed ? "ok" : ""}"><span>${e.date}</span><span>${e.mode === "exam" ? "Provsimulering" : "Miniprov"}</span><b>${e.score}/${e.total} ${e.passed ? "✓" : "✗"}</b></div>`).join("")
       : `<p class="muted">Inga prov än. Testa ett miniprov när du känner dig redo – det är bara övning!</p>`;
+    $("credits").innerHTML = PHOTOS.map((p) => `<div class="credit"><img src="${p.src}" alt=""><div><b>${esc(p.place)}</b><br>Foto: ${esc(p.artist)} · <a href="${p.url}" target="_blank" rel="noopener">${esc(p.license)}, Wikimedia Commons</a></div></div>`).join("") + `<p class="muted">Bilderna är beskurna och färgfiltrerade. Licenser: CC BY / CC BY-SA / CC0.</p>`;
     $("nameInput").value = S.name;
     show("progressScreen");
   }
@@ -543,6 +552,7 @@
   renderHome();
   if (!localStorage.getItem(STORE_KEY)) {
     $("welcomeAngus").innerHTML = ART.angus();
+    $("welcomePhoto").innerHTML = photoHTML(PHOTOS[0], false);
     $("welcome").hidden = false;
   }
   if ("serviceWorker" in navigator && location.protocol === "https:") {
